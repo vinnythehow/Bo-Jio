@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BO JIO: to-do list and reminder app for Android</title>
+<meta name="description" content="A free to-do list that reminds you. Type it or say it, and BO JIO sets the date, repeat and alarm. No login, no ads. For Android phones.">
+<meta name="theme-color" content="#17695F">
+<meta property="og:title" content="BO JIO">
+<meta property="og:description" content="Keep forgetting? Now cannot say nobody jio you. Free to-do and reminder app for Android.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/b400.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/b500.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/b600.woff2);font-display:swap}
+@font-face{font-family:BC;font-weight:800;src:url(fonts/bc800.woff2);font-display:swap}
+:root{--green:#17695F;--green2:#125850;--mint:#B4FFF5;--or:#FFC27F;--ink:#1C2B29;--mut:#53645F;--soft:#EEF4F2;--line:#D6E1DD}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:BC,"Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0}
+a{color:var(--green)}:focus-visible{outline:3px solid #E08A2C;outline-offset:3px}
+.wrap{max-width:760px;margin:auto;padding:0 20px}
+.hero,.end{background:repeating-linear-gradient(-45deg,var(--green) 0 22px,var(--green2) 22px 44px);color:#fff;text-align:center}
+.hero{padding:calc(20px + env(safe-area-inset-top)) 0 44px;border-bottom:6px solid #F8EBE2}
+.brand{display:flex;align-items:center;gap:10px;font:800 28px/1 BC,sans-serif;letter-spacing:.8px}.brand img{width:48px;height:48px}.brand i{font-style:normal;color:var(--or)}
+.hero h1{font-size:clamp(50px,14vw,88px);margin-top:30px}
+.lede{font-size:clamp(19px,5vw,23px);font-weight:500;max-width:30ch;margin:14px auto 0}
+.face{width:min(46vw,190px);display:block;margin:22px auto 0}
+.cta{position:relative;margin:44px auto 0;max-width:420px}
+.sign{position:absolute;left:50%;top:-28px;transform:translateX(-50%) rotate(-4deg);background:#fff;color:var(--green);font:800 19px/1 BC,sans-serif;letter-spacing:.6px;padding:8px 16px;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.2);white-space:nowrap;z-index:2;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,70%,100%{transform:translateX(-50%) rotate(-4deg)}80%{transform:translateX(-50%) rotate(4deg) scale(1.05)}90%{transform:translateX(-50%) rotate(-6deg)}}
+.install{display:block;text-decoration:none;background:var(--or);color:#33200A;border-radius:24px;padding:24px 20px 18px;box-shadow:0 7px 0 #B0701F,0 14px 28px rgba(0,0,0,.25)}
+.install:active{transform:translateY(5px);box-shadow:0 2px 0 #B0701F}
+.install b{display:block;font:800 clamp(32px,9vw,42px)/1 BC,sans-serif}.install span{display:block;font-weight:600;margin-top:6px}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 0;padding:0;list-style:none}.perks li{background:#0E4A43;border-radius:99px;padding:5px 14px;font-weight:500;font-size:16px}
+.apple{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;margin:26px auto 0;max-width:420px}
+section{padding:52px 0 0}section h2{font-size:clamp(36px,9.5vw,52px);color:var(--green)}.sub{color:var(--mut);margin:8px 0 0}
+.steps{counter-reset:s;display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--soft);border-radius:16px;padding:16px 18px 16px 72px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:800 25px/1 BC,sans-serif}
+.steps b{display:block;font-weight:600;font-size:20px}.steps span{color:var(--mut)}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 16px;margin:20px -20px 0;scrollbar-width:thin}
+.shot{flex:0 0 min(62vw,250px);scroll-snap-align:center;margin:0}.ph{background:var(--ink);border-radius:28px;padding:8px}.ph img{display:block;width:100%;height:auto;border-radius:21px}
+figcaption{margin-top:10px;font-size:16px;color:var(--mut);text-align:center;line-height:1.35}figcaption b{display:block;color:var(--ink);font-weight:600;font-size:18px}
+.nav{display:flex;justify-content:center;gap:10px}.nav button{width:52px;height:46px;border-radius:99px;border:2px solid var(--line);background:#fff;font:600 20px Barlow;cursor:pointer;color:var(--ink)}
+.guides{margin-top:20px;border-top:2px solid var(--line)}details{border-bottom:2px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 2px;min-height:64px}summary::-webkit-details-marker{display:none}
+.ic{flex:none;width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:24px}.t{flex:1}.t b{display:block;font-weight:600;font-size:19px}.t span{color:var(--mut);font-size:16px}
+summary::after{content:"+";font:800 30px BC;color:var(--green)}details[open] summary::after{content:"−"}
+.g{padding:0 2px 20px 62px}.g p{margin:0 0 10px}.g ul,.g ol{margin:0 0 10px;padding-left:20px}.g li{margin:5px 0}
+.try{background:#FFE9CC;color:#5F380A;border-radius:10px;padding:8px 14px;margin:0 0 7px;font-weight:500}.tip{background:var(--soft);border-radius:10px;padding:10px 14px}
+.faq h3{font:600 20px/1.3 Barlow,sans-serif;margin-top:22px}.faq p{margin:4px 0 0;color:var(--mut)}
+.end{margin-top:56px;padding:46px 0 52px}.end h2{font-size:clamp(40px,10vw,58px)}.end .wrap>p{font-weight:500;margin:10px 0 0}
+.qr{display:none;margin:30px auto 0;background:#fff;color:var(--ink);border-radius:18px;padding:14px;width:210px;font-weight:600;font-size:16px}.qr svg{display:block;width:100%;height:auto}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.qr{display:block}}
+footer{padding:26px 0 calc(100px + env(safe-area-inset-bottom));font-size:16px;color:var(--mut)}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.fr>div{display:flex;align-items:center;gap:12px}.fr img{width:72px;height:72px}
+.kopi{display:inline-block;background:var(--or);color:#33200A;text-decoration:none;font-weight:600;border-radius:99px;padding:10px 20px}.fr .c{display:block;text-align:right}.fr .c a:last-child{display:block;font-size:15px;margin-top:6px}
+.copy{margin:20px 0 0;text-align:center;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#12312C;color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s;visibility:hidden}.bar.on{transform:none;visibility:visible}
+.bar img{width:42px;height:42px;border-radius:50%}.bar p{flex:1;margin:0;font-weight:600;line-height:1.25}.bar p span{display:block;font-weight:400;font-size:15px}.bar a{background:var(--or);color:#33200A;border-radius:99px;padding:11px 18px;font-weight:600;text-decoration:none;white-space:nowrap}
+dialog{border:0;border-radius:20px;padding:22px;width:min(480px,94vw);color:var(--ink)}dialog::backdrop{background:rgba(6,20,17,.6)}dialog h3{font-size:32px;color:var(--green)}dialog ol{padding-left:22px;margin:12px 0}dialog li{margin:8px 0}
+dialog button{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--green);color:#fff;font:600 18px Barlow;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.sign{animation:none}html{scroll-behavior:auto}.bar{transition:none}}
+@media(max-width:480px){.g{padding-left:2px}.fr{justify-content:center;text-align:center}.fr .c{text-align:center}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand"><img src="icons/yoshi.png" alt=""><span>BO <i>JIO</i></span></div>
+  <h1>Forget again ah?</h1>
+  <p class="lede">A to-do list that reminds you. Type it or say it, and it sets the date, repeat and alarm.</p>
+  <img class="face" src="icons/yoshi.png" alt="Yoshi, the BO JIO dog">
+  <div class="cta"><span class="sign" aria-hidden="true">PSST! INSTALL ME LAH!</span><a class="install" href="BO-JIO.apk" download data-install><b>Wah, install now!</b><span>Free one, for Android phones</span></a></div>
+  <div class="apple" id="apple" hidden role="status"><b>iPhone cannot, sorry ah.</b> BO JIO only runs on Android phones for now.</div>
+  <ul class="perks"><li>100% free</li><li>No login</li><li>No ads</li><li>Reminders work offline</li><li>Android 7 and newer</li></ul>
+</div></header>
+<main class="wrap">
+  <section><h2>Four steps, settle already</h2>
+    <ol class="steps">
+      <li><b>Download</b><span>Tap the orange button. If your phone says the file might be harmful, choose <b style="display:inline;font-size:inherit">Download anyway</b>. Android says this for apps from outside the Play Store.</span></li>
+      <li><b>Open the file</b><span>Tap it in your notifications or Downloads. If asked, allow installs from your browser, then go back.</span></li>
+      <li><b>Install</b><span>Tap Install. If Play Protect asks, choose More details, then Install anyway.</span></li>
+      <li><b>Allow notifications</b><span>Add your first reminder and tap Allow. Then run the two tests in Settings with your screen locked.</span></li>
+    </ol></section>
+  <section><h2>Swipe and see</h2>
+    <div class="shots" id="shots" tabindex="0" role="region" aria-label="App screenshots">
+<figure class="shot"><div class="ph"><img src="screens/1-todo.jpg" width="540" height="1167" loading="lazy" alt="BO JIO screen: Your whole list"></div><figcaption><b>Your whole list</b>Today, tomorrow and later, all in one place</figcaption></figure>
+<figure class="shot"><div class="ph"><img src="screens/2-smart.jpg" width="540" height="1167" loading="lazy" alt="BO JIO screen: Just say it"></div><figcaption><b>Just say it</b>It picks out the date, repeat and heads-up</figcaption></figure>
+<figure class="shot"><div class="ph"><img src="screens/3-reminders.jpg" width="540" height="1167" loading="lazy" alt="BO JIO screen: What rings when"></div><figcaption><b>What rings when</b>Everything with a date, in time order</figcaption></figure>
+<figure class="shot"><div class="ph"><img src="screens/4-repeat.jpg" width="540" height="1167" loading="lazy" alt="BO JIO screen: Every week, every month"></div><figcaption><b>Every week, every month</b>Tick it off and the next one appears</figcaption></figure>
+<figure class="shot"><div class="ph"><img src="screens/5-settings.jpg" width="540" height="1167" loading="lazy" alt="BO JIO screen: Your own rules"></div><figcaption><b>Your own rules</b>Choose how long ticked items stay</figcaption></figure>
+<figure class="shot"><div class="ph"><img src="screens/6-guide.jpg" width="540" height="1167" loading="lazy" alt="BO JIO screen: Help built in"></div><figcaption><b>Help built in</b>Tap the ? in the app any time</figcaption></figure>
+    </div>
+    <div class="nav"><button type="button" id="pv" aria-label="Previous screenshot">←</button><button type="button" id="nx" aria-label="Next screenshot">→</button></div>
+  </section>
+  <section><h2>What each part does</h2><p class="sub">Tap a topic to open it. The same guide is inside the app.</p>
+    <div class="guides"><details><summary><span class="ic" aria-hidden="true">✍️</span><span class="t"><b>Add an item</b><span>Type it or say it</span></span></summary><div class="g"><p>Type in the box at the bottom, or tap the orange mic and talk. BO JIO picks out the date, time and repeat for you, and shows them above the box before you add.</p><p>Try these:</p><div class="try">“Buy milk”</div><div class="try">“Call mum tomorrow at 3”</div><div class="try">“Pay bills every 1st at 9am”</div><div class="try">“Team meeting Monday 10am with alarm”</div><div class="try">“Dentist on 5 Jan 2.15pm, remind me 1 day before”</div><ul><li><b>Ignore</b> adds your words exactly as typed, with no reminder.</li><li><b>More options</b> opens the full form, with category, note and alert style.</li><li>With the box empty, <b>+</b> opens a blank form.</li></ul></div></details><details><summary><span class="ic" aria-hidden="true">✅</span><span class="t"><b>Tick things off</b><span>Done, undo and auto-clear</span></span></summary><div class="g"><ul><li>Tap the box beside an item when it's done. Tapped by mistake? Tap <b>Undo</b>.</li><li>Ticked items move to <b>Done</b> at the bottom, then clear themselves after 7 days.</li><li>To change the number of days, or keep them forever, go to <b>Settings</b>, then <b>Ticked items</b>.</li></ul></div></details><details><summary><span class="ic" aria-hidden="true">🔁</span><span class="t"><b>Weekly and monthly items</b><span>Tick once, the next one appears</span></span></summary><div class="g"><p>Say “every Friday”, “every 2 weeks” or “every 1st”, or choose <b>Repeat</b> in the form. When you tick it off, the next one is added by itself.</p><p class="tip">Forgot to tick? It stays under <b>Overdue</b> and still reminds you on the next date.</p></div></details><details><summary><span class="ic" aria-hidden="true">⏰</span><span class="t"><b>Notification or loud alarm</b><span>Choose for each item</span></span></summary><div class="g"><ul><li><b>Bell:</b> a normal notification.</li><li><b>Red alarm clock:</b> rings like an alarm for up to 5 minutes, and can show over your lock screen.</li></ul><p>Tap the icon beside any item to switch between them. When it rings, choose <b>Done</b> or <b>Snooze</b>.</p><p><b>Early heads-up</b> adds a quiet notification beforehand, from 10 minutes to 1 week.</p></div></details><details><summary><span class="ic" aria-hidden="true">🗂️</span><span class="t"><b>To-Do and Reminders</b><span>Same items, two views</span></span></summary><div class="g"><p><b>To-Do</b> shows everything. <b>Reminders</b> shows only items with a date, in time order. Change an item in one and it changes in the other.</p><p>Tap <b>Work</b> or <b>Home</b> at the top to filter. You can rename these or add your own under <b>Settings</b>, then <b>Categories</b>.</p></div></details><details><summary><span class="ic" aria-hidden="true">🔔</span><span class="t"><b>Reminders late or silent?</b><span>Check these phone settings</span></span></summary><div class="g"><p>Go to <b>Settings</b>, then <b>Reminder check</b>:</p><ol><li>Turn on <b>Notifications</b> and <b>Exact alarm timing</b>.</li><li>Turn on <b>Show over lock screen</b> for loud alarms.</li><li>Turn on <b>Run without battery limits</b>. Some phones put apps to sleep to save battery.</li><li>Run both 10-second tests with your screen locked.</li></ol><p class="tip">Loud alarms use your phone's alarm volume, not the ringer volume.</p></div></details><details><summary><span class="ic" aria-hidden="true">💾</span><span class="t"><b>Backup and new phone</b><span>Take your list with you</span></span></summary><div class="g"><p>Go to <b>Settings</b>, then <b>Save a backup file</b>. Copy that file to the new phone, then choose <b>Restore from a backup</b> there.</p><p class="tip">Restoring replaces the list already in the app.</p></div></details><details><summary><span class="ic" aria-hidden="true">🔒</span><span class="t"><b>Your data and privacy</b><span>Your list stays with you</span></span></summary><div class="g"><p>No login, no ads, no tracking. The app has no internet access, so it can't send your list anywhere.</p><ul><li>Voice typing uses your phone's own speech service, which may go online.</li><li>If Android backup is on, your phone may include the list in your own Google backup.</li></ul></div></details><details id="disclaimer"><summary><span class="ic" aria-hidden="true">📜</span><span class="t"><b>Disclaimer</b><span>Please read before using</span></span></summary><div class="g"><p>BO JIO is a free hobby app, given as it is. Phone settings, battery savers, a flat battery or a bug can stop a reminder from ringing.</p><p>Please don't rely on it alone for anything critical, like medicine or legal deadlines. Always keep a second reminder for those.</p></div></details></div></section>
+  <section class="faq"><h2>Got questions?</h2>
+    <h3>Is it really free?</h3><p>Yes. No ads, no sign-up, nothing to buy. If you like it, you can belanja me a kopi, but no pressure one.</p>
+    <h3>Why isn't it on the Play Store?</h3><p>It's a hobby app, so I share the install file here instead. Only download it from this page.</p>
+    <h3>Got iPhone version?</h3><p>Not for now. It's built for Android's own alarms.</p>
+    <h3>How do I get updates?</h3><p>Come back here, download the new file and install it over the old one. Your list stays.</p>
+    <h3>Does it need internet?</h3><p>Only to download it. Your list and reminders work offline. Voice typing uses your phone's speech service, which may need internet.</p>
+    <h3>Opened this in WhatsApp or Telegram?</h3><p>If the download doesn't start, open this page in Chrome.</p>
+  </section>
+</main>
+<div class="end"><div class="wrap"><h2>Don't say bo jio</h2><p>Now you know, now you install.</p>
+  <div class="cta"><span class="sign" aria-hidden="true">GO ON, TAP ME!</span><a class="install" href="BO-JIO.apk" download data-install><b>Jom, install!</b><span>Version 1.1, under 1 MB</span></a></div>
+  <div class="qr"><div id="qr"></div>On a computer? Scan with your phone.</div></div></div>
+<footer><div class="wrap"><div class="fr"><div><img src="icons/stamp.png" alt="VinnytheHow Workshop Stamp"><span>Design by VinnytheHow</span></div>
+  <div class="c"><a class="kopi" href="https://buymeacoffee.com/vinnythehow">☕ Belanja me a kopi</a><a href="https://buymeacoffee.com/vinnythehow">Enjoying it? Buy me a coffee: buymeacoffee.com/vinnythehow</a></div></div>
+  <p class="copy">© 2026 VinnytheHow · BO JIO · <a href="#disclaimer" id="dl">Disclaimer</a></p></div></footer>
+<div class="bar" id="bar"><img src="icons/icon-192.png" alt=""><p>BO JIO<span>Free, for Android</span></p><a href="BO-JIO.apk" download data-install>Install lah!</a></div>
+<dialog id="how"><h3>Downloading now</h3><ol><li>If your phone warns you, choose <b>Download anyway</b>.</li><li>Open <b>BO-JIO.apk</b> from your notifications or Downloads.</li><li>If asked, allow installs from your browser, then go back.</li><li>Tap <b>Install</b>, then open it and allow notifications.</li></ol><button type="button">OK, got it</button></dialog>
+<script src="qrcode.js"></script>
+<script>
+(function(){
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),how=document.getElementById('how'),ap=document.getElementById('apple');
+  if(ios)ap.hidden=false;
+  document.querySelectorAll('[data-install]').forEach(function(a){a.addEventListener('click',function(e){if(ios){e.preventDefault();ap.scrollIntoView({block:'center'});return}if(how.showModal)setTimeout(function(){how.showModal()},300)})});
+  how.querySelector('button').onclick=function(){how.close()};
+  var s=document.getElementById('shots');function mv(d){s.scrollBy({left:d*(s.querySelector('.shot').offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  document.getElementById('pv').onclick=function(){mv(-1)};document.getElementById('nx').onclick=function(){mv(1)};
+  function od(){if(location.hash==='#disclaimer')document.getElementById('disclaimer').open=true}addEventListener('hashchange',od);document.getElementById('dl').onclick=function(){document.getElementById('disclaimer').open=true};od();
+  var ct=document.querySelectorAll('.cta'),seen=new Set(),b=document.getElementById('bar');
+  if(window.IntersectionObserver){var o=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?seen.add(x.target):seen.delete(x.target)});b.classList.toggle('on',!seen.size)});ct.forEach(function(c){o.observe(c)})}
+  try{var q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true})}catch(e){document.querySelector('.qr').remove()}
+})();
+</script>
+</body></html>
