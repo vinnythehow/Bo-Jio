@@ -35,6 +35,7 @@ a{color:var(--green)}:focus-visible{outline:3px solid #E08A2C;outline-offset:3px
 .install:active{transform:translateY(5px);box-shadow:0 2px 0 #B0701F}
 .install b{display:block;font:800 clamp(32px,9vw,42px)/1 BC,sans-serif}.install span{display:block;font-weight:600;margin-top:6px}
 .perks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 0;padding:0;list-style:none}.perks li{background:#0E4A43;border-radius:99px;padding:5px 14px;font-weight:500;font-size:16px}
+.only{background:#F8EBE2;color:#33200A;border:4px solid var(--or);border-radius:16px;padding:12px 16px;margin:26px auto 0;max-width:420px;line-height:1.3;font-weight:500}.only b{display:block;font:800 28px/1.1 BC,sans-serif;letter-spacing:.5px;color:var(--green)}
 .apple{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;margin:26px auto 0;max-width:420px}
 section{padding:52px 0 0}section h2{font-size:clamp(36px,9.5vw,52px);color:var(--green)}.sub{color:var(--mut);margin:8px 0 0}
 .steps{counter-reset:s;display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none}
@@ -73,7 +74,8 @@ dialog button{width:100%;min-height:50px;border:0;border-radius:14px;background:
   <h1>Forget again ah?</h1>
   <p class="lede">A to-do list that reminds you. Type it or say it, and it sets the date, repeat and alarm.</p>
   <img class="face" src="icons/yoshi.png" alt="Yoshi, the BO JIO dog">
-  <div class="cta"><span class="sign" aria-hidden="true">PSST! INSTALL ME LAH!</span><a class="install" href="BO-JIO.apk" download data-install><b>Wah, install now!</b><span>Free one, for Android phones</span></a></div>
+  <div class="cta"><span class="sign" aria-hidden="true">PSST! INSTALL ME LEH!</span><a class="install" href="BO-JIO.apk" download data-install><b>Steady Lah, install!</b><span>Free one, for Android phones only</span></a></div>
+  <div class="only"><b>ANDROID PHONES ONLY</b>iPhone and iPad cannot install this app.</div>
   <div class="apple" id="apple" hidden role="status"><b>iPhone cannot, sorry ah.</b> BO JIO only runs on Android phones for now.</div>
   <ul class="perks"><li>100% free</li><li>No login</li><li>No ads</li><li>Reminders work offline</li><li>Android 7 and newer</li></ul>
 </div></header>
@@ -108,12 +110,12 @@ dialog button{width:100%;min-height:50px;border:0;border-radius:14px;background:
   </section>
 </main>
 <div class="end"><div class="wrap"><h2>Don't say bo jio</h2><p>Now you know, now you install.</p>
-  <div class="cta"><span class="sign" aria-hidden="true">GO ON, TAP ME!</span><a class="install" href="BO-JIO.apk" download data-install><b>Jom, install!</b><span>Version 1.1, under 1 MB</span></a></div>
+  <div class="cta"><span class="sign" aria-hidden="true">GO ON, TAP ME!</span><a class="install" href="BO-JIO.apk" download data-install><b>Chop chop, install!</b><span>Android phones only · Version 1.1, under 1 MB</span></a></div>
   <div class="qr"><div id="qr"></div>On a computer? Scan with your phone.</div></div></div>
 <footer><div class="wrap"><div class="fr"><div><img src="icons/stamp.png" alt="VinnytheHow Workshop Stamp"><span>Design by VinnytheHow</span></div>
   <div class="c"><a class="kopi" href="https://buymeacoffee.com/vinnythehow">☕ Belanja me a kopi</a><a href="https://buymeacoffee.com/vinnythehow">Enjoying it? Buy me a coffee: buymeacoffee.com/vinnythehow</a></div></div>
   <p class="copy">© 2026 VinnytheHow · BO JIO · <a href="#disclaimer" id="dl">Disclaimer</a></p></div></footer>
-<div class="bar" id="bar"><img src="icons/icon-192.png" alt=""><p>BO JIO<span>Free, for Android</span></p><a href="BO-JIO.apk" download data-install>Install lah!</a></div>
+<div class="bar" id="bar"><img src="icons/icon-192.png" alt=""><p>BO JIO<span>Android phones only</span></p><a href="BO-JIO.apk" download data-install>Install lah!</a></div>
 <dialog id="how"><h3>Downloading now</h3><ol><li>If your phone warns you, choose <b>Download anyway</b>.</li><li>Open <b>BO-JIO.apk</b> from your notifications or Downloads.</li><li>If asked, allow installs from your browser, then go back.</li><li>Tap <b>Install</b>, then open it and allow notifications.</li></ol><button type="button">OK, got it</button></dialog>
 <script src="qrcode.js"></script>
 <script>
